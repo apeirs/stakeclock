@@ -1,0 +1,24 @@
+{
+  "name": "stakeclock",
+  "version": "0.1.0",
+  "description": "When does unstaked tez become spendable? Tezos staking statements from the node's own view, plus TzKT history",
+  "type": "module",
+  "license": "MIT",
+  "keywords": ["tezos", "staking", "unstake", "tzkt", "rpc", "cli"],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec 'test/*.test.ts'",
+    "test:live": "STAKECLOCK_LIVE=1 node --test --test-reporter=spec test/live.test.ts",
+    "typecheck": "tsc --noEmit",
+    "fixtures": "node scripts/record-fixtures.ts"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.4",
+    "typescript": "6.0.3"
+  },
+  "bin": {
+    "stakeclock": "bin/stakeclock.ts"
+  }
+}

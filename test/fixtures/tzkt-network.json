@@ -1,0 +1,304 @@
+{
+ "https://api.tzkt.io/v1/statistics/cyclic?sort.desc=cycle&limit=30&select=cycle,timestamp,totalOwnStaked,totalExternalStaked,totalOwnDelegated,totalExternalDelegated,totalStakers,totalDelegators": [
+  {
+   "cycle": 1410,
+   "timestamp": "2026-11-11T19:39:13Z",
+   "totalOwnStaked": 133206538212895,
+   "totalExternalStaked": 217941104320713,
+   "totalOwnDelegated": 13864562520577,
+   "totalExternalDelegated": 299127664463245,
+   "totalStakers": 3290,
+   "totalDelegators": 137788
+  },
+  {
+   "cycle": 1409,
+   "timestamp": "2026-11-10T19:26:07Z",
+   "totalOwnStaked": 133398626116063,
+   "totalExternalStaked": 217900383416982,
+   "totalOwnDelegated": 13646905785541,
+   "totalExternalDelegated": 298981560510685,
+   "totalStakers": 3283,
+   "totalDelegators": 137788
+  },
+  {
+   "cycle": 1408,
+   "timestamp": "2026-11-09T19:13:22Z",
+   "totalOwnStaked": 133371162723696,
+   "totalExternalStaked": 217805764811722,
+   "totalOwnDelegated": 13636393433198,
+   "totalExternalDelegated": 299011470223463,
+   "totalStakers": 3283,
+   "totalDelegators": 137785
+  },
+  {
+   "cycle": 1407,
+   "timestamp": "2026-11-08T19:00:31Z",
+   "totalOwnStaked": 133296677759209,
+   "totalExternalStaked": 217756929770629,
+   "totalOwnDelegated": 13645619992877,
+   "totalExternalDelegated": 302866099133869,
+   "totalStakers": 3305,
+   "totalDelegators": 140616
+  },
+  {
+   "cycle": 1406,
+   "timestamp": "2026-11-07T18:49:19Z",
+   "totalOwnStaked": 133284604773717,
+   "totalExternalStaked": 217585661672895,
+   "totalOwnDelegated": 14037186190798,
+   "totalExternalDelegated": 302822094055637,
+   "totalStakers": 3307,
+   "totalDelegators": 140625
+  },
+  {
+   "cycle": 1405,
+   "timestamp": "2026-11-06T18:36:10Z",
+   "totalOwnStaked": 133235536690480,
+   "totalExternalStaked": 217356101748464,
+   "totalOwnDelegated": 14047372425476,
+   "totalExternalDelegated": 302866750655088,
+   "totalStakers": 3303,
+   "totalDelegators": 140619
+  },
+  {
+   "cycle": 1404,
+   "timestamp": "2026-11-05T18:28:28Z",
+   "totalOwnStaked": 133198408229892,
+   "totalExternalStaked": 216941361677852,
+   "totalOwnDelegated": 14070927588049,
+   "totalExternalDelegated": 302834616618337,
+   "totalStakers": 3298,
+   "totalDelegators": 140614
+  },
+  {
+   "cycle": 1403,
+   "timestamp": "2026-11-04T18:18:07Z",
+   "totalOwnStaked": 133171510208665,
+   "totalExternalStaked": 217526210810456,
+   "totalOwnDelegated": 14087567287942,
+   "totalExternalDelegated": 301483701120882,
+   "totalStakers": 3291,
+   "totalDelegators": 140613
+  },
+  {
+   "cycle": 1402,
+   "timestamp": "2026-11-03T18:04:43Z",
+   "totalOwnStaked": 133520552725462,
+   "totalExternalStaked": 217531190356995,
+   "totalOwnDelegated": 13677429581281,
+   "totalExternalDelegated": 301043705798847,
+   "totalStakers": 3289,
+   "totalDelegators": 140598
+  },
+  {
+   "cycle": 1401,
+   "timestamp": "2026-11-02T17:48:49Z",
+   "totalOwnStaked": 133511035535847,
+   "totalExternalStaked": 217475145270700,
+   "totalOwnDelegated": 13633570256876,
+   "totalExternalDelegated": 301128840231979,
+   "totalStakers": 3276,
+   "totalDelegators": 140597
+  },
+  {
+   "cycle": 1400,
+   "timestamp": "2026-11-01T17:38:37Z",
+   "totalOwnStaked": 133495083512902,
+   "totalExternalStaked": 217495469220669,
+   "totalOwnDelegated": 13598515032412,
+   "totalExternalDelegated": 301008195560163,
+   "totalStakers": 3271,
+   "totalDelegators": 140592
+  },
+  {
+   "cycle": 1399,
+   "timestamp": "2026-10-31T17:29:55Z",
+   "totalOwnStaked": 133450480777010,
+   "totalExternalStaked": 217407091285599,
+   "totalOwnDelegated": 13588577101725,
+   "totalExternalDelegated": 301111959764833,
+   "totalStakers": 3264,
+   "totalDelegators": 140598
+  },
+  {
+   "cycle": 1398,
+   "timestamp": "2026-10-30T17:15:34Z",
+   "totalOwnStaked": 133408299817638,
+   "totalExternalStaked": 216992674890933,
+   "totalOwnDelegated": 13578923278387,
+   "totalExternalDelegated": 301373011395805,
+   "totalStakers": 3268,
+   "totalDelegators": 139990
+  },
+  {
+   "cycle": 1397,
+   "timestamp": "2026-10-29T16:57:13Z",
+   "totalOwnStaked": 133349493565136,
+   "totalExternalStaked": 216773811030275,
+   "totalOwnDelegated": 13560659929610,
+   "totalExternalDelegated": 301250211787503,
+   "totalStakers": 3259,
+   "totalDelegators": 140609
+  },
+  {
+   "cycle": 1396,
+   "timestamp": "2026-10-28T16:46:52Z",
+   "totalOwnStaked": 133313963416690,
+   "totalExternalStaked": 216744723898553,
+   "totalOwnDelegated": 13551415989695,
+   "totalExternalDelegated": 301292087314583,
+   "totalStakers": 3255,
+   "totalDelegators": 140608
+  },
+  {
+   "cycle": 1395,
+   "timestamp": "2026-10-27T16:31:16Z",
+   "totalOwnStaked": 133269388547190,
+   "totalExternalStaked": 216722077532046,
+   "totalOwnDelegated": 13543649874014,
+   "totalExternalDelegated": 301438721666980,
+   "totalStakers": 3249,
+   "totalDelegators": 140611
+  },
+  {
+   "cycle": 1394,
+   "timestamp": "2026-10-26T16:18:25Z",
+   "totalOwnStaked": 133250575289024,
+   "totalExternalStaked": 216739665959515,
+   "totalOwnDelegated": 13534950036458,
+   "totalExternalDelegated": 301443331897365,
+   "totalStakers": 3249,
+   "totalDelegators": 140614
+  },
+  {
+   "cycle": 1393,
+   "timestamp": "2026-10-25T16:05:52Z",
+   "totalOwnStaked": 133159544133169,
+   "totalExternalStaked": 216576175343805,
+   "totalOwnDelegated": 13565294564859,
+   "totalExternalDelegated": 301407019340030,
+   "totalStakers": 3232,
+   "totalDelegators": 140603
+  },
+  {
+   "cycle": 1392,
+   "timestamp": "2026-10-24T15:51:37Z",
+   "totalOwnStaked": 133103275554992,
+   "totalExternalStaked": 216502487337104,
+   "totalOwnDelegated": 13562991200516,
+   "totalExternalDelegated": 301400759909148,
+   "totalStakers": 3227,
+   "totalDelegators": 140601
+  },
+  {
+   "cycle": 1391,
+   "timestamp": "2026-10-23T15:40:25Z",
+   "totalOwnStaked": 132972913478468,
+   "totalExternalStaked": 216546190996572,
+   "totalOwnDelegated": 13519470095040,
+   "totalExternalDelegated": 301136361219089,
+   "totalStakers": 3225,
+   "totalDelegators": 140594
+  },
+  {
+   "cycle": 1390,
+   "timestamp": "2026-10-22T15:19:07Z",
+   "totalOwnStaked": 133033402214386,
+   "totalExternalStaked": 216544527788599,
+   "totalOwnDelegated": 13554397998257,
+   "totalExternalDelegated": 301120772209385,
+   "totalStakers": 3222,
+   "totalDelegators": 139134
+  },
+  {
+   "cycle": 1389,
+   "timestamp": "2026-10-21T15:00:13Z",
+   "totalOwnStaked": 133021263479184,
+   "totalExternalStaked": 216542185574224,
+   "totalOwnDelegated": 13557384481041,
+   "totalExternalDelegated": 300710630340032,
+   "totalStakers": 3224,
+   "totalDelegators": 139128
+  },
+  {
+   "cycle": 1388,
+   "timestamp": "2026-10-20T14:39:22Z",
+   "totalOwnStaked": 132969920228981,
+   "totalExternalStaked": 216525645460638,
+   "totalOwnDelegated": 13545485152053,
+   "totalExternalDelegated": 300552867721988,
+   "totalStakers": 3225,
+   "totalDelegators": 139128
+  },
+  {
+   "cycle": 1387,
+   "timestamp": "2026-10-19T14:11:16Z",
+   "totalOwnStaked": 132924478985090,
+   "totalExternalStaked": 216127650037502,
+   "totalOwnDelegated": 13548682585305,
+   "totalExternalDelegated": 300994051074408,
+   "totalStakers": 3216,
+   "totalDelegators": 139128
+  },
+  {
+   "cycle": 1386,
+   "timestamp": "2026-10-18T13:54:52Z",
+   "totalOwnStaked": 132880818540951,
+   "totalExternalStaked": 216107231083963,
+   "totalOwnDelegated": 13544223256284,
+   "totalExternalDelegated": 301109327731545,
+   "totalStakers": 3215,
+   "totalDelegators": 139124
+  },
+  {
+   "cycle": 1385,
+   "timestamp": "2026-10-17T13:44:58Z",
+   "totalOwnStaked": 132819542608478,
+   "totalExternalStaked": 216079520669613,
+   "totalOwnDelegated": 13536661884000,
+   "totalExternalDelegated": 301245061646692,
+   "totalStakers": 3210,
+   "totalDelegators": 139119
+  },
+  {
+   "cycle": 1384,
+   "timestamp": "2026-10-16T13:26:16Z",
+   "totalOwnStaked": 132787317290335,
+   "totalExternalStaked": 216006962327930,
+   "totalOwnDelegated": 13528964183277,
+   "totalExternalDelegated": 301342661904990,
+   "totalStakers": 3203,
+   "totalDelegators": 139122
+  },
+  {
+   "cycle": 1383,
+   "timestamp": "2026-10-15T13:03:43Z",
+   "totalOwnStaked": 132742238976641,
+   "totalExternalStaked": 215880954814083,
+   "totalOwnDelegated": 13523346145701,
+   "totalExternalDelegated": 301964131171669,
+   "totalStakers": 3201,
+   "totalDelegators": 139119
+  },
+  {
+   "cycle": 1382,
+   "timestamp": "2026-10-14T12:46:25Z",
+   "totalOwnStaked": 132693037262238,
+   "totalExternalStaked": 212782467225004,
+   "totalOwnDelegated": 13527017634028,
+   "totalExternalDelegated": 304559869560092,
+   "totalStakers": 3201,
+   "totalDelegators": 139124
+  },
+  {
+   "cycle": 1381,
+   "timestamp": "2026-10-13T12:34:58Z",
+   "totalOwnStaked": 132653194220573,
+   "totalExternalStaked": 212722512003715,
+   "totalOwnDelegated": 13522433708025,
+   "totalExternalDelegated": 304522382759679,
+   "totalStakers": 3200,
+   "totalDelegators": 139133
+  }
+ ]
+}

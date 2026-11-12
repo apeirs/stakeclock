@@ -1,0 +1,226 @@
+{
+ "https://api.tzkt.io/v1/staking/updates?staker=tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp&sort.desc=id&limit=10": [
+  {
+   "id": 59488,
+   "level": 15758057,
+   "timestamp": "2026-11-10T18:22:25Z",
+   "cycle": 1409,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "unstake",
+   "amount": 21144535475,
+   "pseudotokens": "18499113332",
+   "delegationOpId": 3061877813805056
+  },
+  {
+   "id": 54867,
+   "level": 13791982,
+   "timestamp": "2026-06-25T09:31:55Z",
+   "cycle": 1273,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "stake",
+   "amount": 919000000,
+   "pseudotokens": "827178834",
+   "stakingOpId": 2724666393231360
+  },
+  {
+   "id": 53809,
+   "level": 13370707,
+   "timestamp": "2026-05-26T16:41:25Z",
+   "cycle": 1244,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "stake",
+   "amount": 522000000,
+   "pseudotokens": "472961281",
+   "stakingOpId": 2655198921097216
+  },
+  {
+   "id": 53388,
+   "level": 13226428,
+   "timestamp": "2026-05-16T13:14:10Z",
+   "cycle": 1234,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "stake",
+   "amount": 892000000,
+   "pseudotokens": "810336066",
+   "stakingOpId": 2631282033950720
+  },
+  {
+   "id": 53242,
+   "level": 13167511,
+   "timestamp": "2026-05-12T08:35:07Z",
+   "cycle": 1230,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "stake",
+   "amount": 18021000000,
+   "pseudotokens": "16388637151",
+   "stakingOpId": 2621335843897344
+  },
+  {
+   "id": 47433,
+   "level": 10992293,
+   "timestamp": "2025-11-25T09:04:40Z",
+   "cycle": 1060,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "finalize",
+   "amount": 12225816976,
+   "stakingOpId": 2225621647228928
+  },
+  {
+   "id": 47293,
+   "level": 10954478,
+   "timestamp": "2025-11-21T19:38:28Z",
+   "cycle": 1060,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "unstake",
+   "amount": 12225816976,
+   "pseudotokens": "11563099432",
+   "stakingOpId": 2218300849258496
+  },
+  {
+   "id": 39745,
+   "level": 9592870,
+   "timestamp": "2025-07-17T15:30:44Z",
+   "cycle": 934,
+   "baker": {
+    "alias": "HiTEZ",
+    "address": "tz1bA9zZpouVgtMRLijvw5safwDKSxg62r1x"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "stake",
+   "amount": 11811000000,
+   "pseudotokens": "11563099432",
+   "stakingOpId": 1952021434335232
+  },
+  {
+   "id": 39744,
+   "level": 9592863,
+   "timestamp": "2025-07-17T15:29:48Z",
+   "cycle": 930,
+   "baker": {
+    "alias": "Zir0h's bakery",
+    "address": "tz1T1fRJmpPp1pN2z45sivxdbKNQtyatzCVx"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "finalize",
+   "amount": 11807344608,
+   "stakingOpId": 1952019979960320
+  },
+  {
+   "id": 39487,
+   "level": 9547122,
+   "timestamp": "2025-07-13T09:27:32Z",
+   "cycle": 930,
+   "baker": {
+    "alias": "Zir0h's bakery",
+    "address": "tz1T1fRJmpPp1pN2z45sivxdbKNQtyatzCVx"
+   },
+   "staker": {
+    "alias": "ltpn624",
+    "address": "tz1cg93LEsvZ7Uy64SkXpwAL7NUMZCwgZPxp"
+   },
+   "type": "unstake",
+   "amount": 11807344608,
+   "pseudotokens": "10222725020",
+   "delegationOpId": 1942626899066880
+  }
+ ],
+ "https://api.tzkt.io/v1/operations/staking?id.in=2724666393231360,2655198921097216,2631282033950720,2621335843897344,2225621647228928,2218300849258496,1952021434335232,1952019979960320&select=id,hash&limit=8": [
+  {
+   "id": 1952019979960320,
+   "hash": "ooEjpjGgS76mMAiJxgpt1cDkMiQBschAc4UQKw7a4LK275i81W4"
+  },
+  {
+   "id": 1952021434335232,
+   "hash": "ooSy391PxaRA88CNxcy8bvvDkFFaV2pW4josKTYmoTuPqhFgCCM"
+  },
+  {
+   "id": 2218300849258496,
+   "hash": "onmBFJmXu2bqfecNcHmk46bHPrRwJ3ZRtrUNekULweJwPpmZg2Y"
+  },
+  {
+   "id": 2225621647228928,
+   "hash": "ooggZBYfqAG1tgAQa149ebRpUCFfimBZxw8e5cWnbkHRMNS1Shu"
+  },
+  {
+   "id": 2621335843897344,
+   "hash": "ooePX16F2WhVTsX4eRTvXQJRZZLi3UaT57H1ZkzcV19m4obqVbb"
+  },
+  {
+   "id": 2631282033950720,
+   "hash": "ooXsqbcAA9KeVAb8gyfH5HHzHuxcR555QrJax8dmJtiT2cvPVfY"
+  },
+  {
+   "id": 2655198921097216,
+   "hash": "op2fB5xzKtQu31SFUNneNKpZJrQEWGRkHCsG9phHrosF3Cydz4M"
+  },
+  {
+   "id": 2724666393231360,
+   "hash": "ooXTBMbeqwWTdgXwrg9SBRXPMPCovfsbHJCBeEboGYstbsZEZAY"
+  }
+ ],
+ "https://api.tzkt.io/v1/operations/delegations?id.in=3061877813805056,1942626899066880&select=id,hash&limit=2": [
+  {
+   "id": 1942626899066880,
+   "hash": "op2ngQ58GWiw2sRM9FG8troKXPJnhGcHJ5ughxQS1U2YzZucb4o"
+  },
+  {
+   "id": 3061877813805056,
+   "hash": "oo4vwncPRexGjKjY6W3xzx7zP5aPbeKbPMQZJawZ3fbg4CgTCq2"
+  }
+ ]
+}
