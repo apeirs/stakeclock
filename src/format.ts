@@ -1,4 +1,5 @@
 // Turning statements and histories into text, CSV and SVG.
+import { edgePercent, limitText, type Terms } from './baker.ts';
 import type { Statement } from './clock.ts';
 import type { CycleTotals, Update } from './tzkt.ts';
 
@@ -83,6 +84,9 @@ export function renderStatement(s: Statement, now: Date): string {
       'next stake or unstake by this account finalizes it too. From a shell:',
       `  octez-client finalize unstake for ${s.address}`);
   }
+  if (s.delegate && s.staked > 0n) {
+    out.push('', `Your baker's terms (edge, room left, queued changes): stakeclock baker ${s.delegate}`);
+  }
   const c = s.constants;
   out.push('', `Rule: a request made in cycle N is finalizable from the first block of cycle N + ${c.unstakeFinalizationDelay} + 1`,
     `(unstake_finalization_delay = ${c.unstakeFinalizationDelay}, protocol ${s.head.protocol.slice(0, 8)}).`);
@@ -91,6 +95,48 @@ export function renderStatement(s: Statement, now: Date): string {
     out.push(`Times use this cycle's pace so far (${s.pace.toFixed(3)} s/block, ${c.blocksPerCycle} blocks per cycle).`);
     if (early >= 60_000) out.push(`At the ${c.minimalBlockDelay} s minimum per block, the next one could come ${duration(early)} sooner.`);
   }
+  return out.join('\n');
+}
+
+export function renderTerms(t: Terms, now: Date): string {
+  const out: string[] = [];
+  out.push(`${t.baker}  ${t.network}, block ${t.head.level}, cycle ${t.head.cycle}, ${utc(t.head.timestamp)}`, '');
+  const capped = t.active.limitMillionth / 1_000_000 > t.limit
+    ? ` (baker set ${limitText(t.active.limitMillionth)}, global cap ${t.limits.globalLimitOfStakingOverBaking}x)` : '';
+  out.push(table([
+    ['own stake', `${tez(t.ownStaked)} tez`],
+    ['stakers\' stake', `${tez(t.externalStaked)} tez from ${t.stakers} staker${t.stakers === 1 ? '' : 's'}`],
+    ['accepts stakers', t.acceptsStakers ? `yes, up to ${limitText(t.limit * 1_000_000)} own stake = ${tez(t.capacity)} tez${capped}` : 'no (limit 0)'],
+    ...(t.acceptsStakers ? [['room left', `${tez(t.room)} tez`]] : []),
+    ...(t.acceptsStakers || t.externalStaked > 0n
+      ? [['edge', `${edgePercent(t.active.edgeBillionth)} of the stakers' rewards go to the baker`]] : []),
+  ], false));
+
+  if (t.changes.length > 0) {
+    out.push('', `Queued changes (a baker must send them at least ${t.limits.delegateParametersActivationDelay} full cycles ahead):`);
+    for (const c of t.changes) {
+      const what: string[] = [];
+      if (c.from.edgeBillionth !== c.to.edgeBillionth) what.push(`edge ${edgePercent(c.from.edgeBillionth)} -> ${edgePercent(c.to.edgeBillionth)}`);
+      if (c.from.limitMillionth !== c.to.limitMillionth) what.push(`limit ${limitText(c.from.limitMillionth)} -> ${limitText(c.to.limitMillionth)}`);
+      out.push(`  from cycle ${c.cycle} (~${utc(c.likely)}, ${relative(c.likely, now)}): ${what.join(', ') || 'same parameters sent again'}`);
+      if (c.to.edgeBillionth === 1_000_000_000 && c.from.edgeBillionth !== c.to.edgeBillionth) {
+        out.push('    with a 100% edge the baker keeps all of its stakers\' rewards');
+      }
+      if (c.to.limitMillionth === 0 && c.from.limitMillionth !== 0) {
+        out.push('    with limit 0 all stakers\' stake counts as delegated, while it stays frozen and slashable');
+      }
+    }
+  }
+  if (t.overstaked > 0n) {
+    out.push('', `Over the limit: ${tez(t.overstaked)} tez of the stakers' stake counts as delegated for baking power,`,
+      'yet stays frozen and slashable like the rest.');
+  }
+  if (t.overdelegated > 0n) {
+    out.push('', `Overdelegated: ${tez(t.overdelegated)} tez of delegation (beyond ${t.limits.limitOfDelegationOverBaking}x own stake) adds no baking power.`);
+  }
+  out.push('', t.ruleCheck
+    ? `Check: these numbers give the node's own baking power, ${tez(t.bakingPower)} tez (protocol ${t.head.protocol.slice(0, 8)}).`
+    : `WARNING: these numbers do not give the node's baking power (${tez(t.bakingPower)} tez); the protocol's stake rules may have changed (protocol ${t.head.protocol.slice(0, 8)}).`);
   return out.join('\n');
 }
 

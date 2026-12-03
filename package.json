@@ -1,6 +1,6 @@
 {
   "name": "stakeclock",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "When does unstaked tez become spendable? Tezos staking statements from the node's own view, plus TzKT history",
   "type": "module",
   "license": "MIT",

@@ -4,8 +4,9 @@ import { parseArgs } from 'node:util';
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { checkAddress } from '../src/address.ts';
+import { terms } from '../src/baker.ts';
 import { statement } from '../src/clock.ts';
-import { renderHistory, renderStatement, renderTotals, totalsCsv, totalsSvg, fromFirstStake } from '../src/format.ts';
+import { renderHistory, renderStatement, renderTerms, renderTotals, totalsCsv, totalsSvg, fromFirstStake } from '../src/format.ts';
 import type { Fetch } from '../src/http.ts';
 import { network } from '../src/networks.ts';
 import { Rpc } from '../src/rpc.ts';
@@ -15,6 +16,8 @@ const HELP = `stakeclock: when does unstaked tez become spendable?
 
   stakeclock <address>                    staking statement: balances, unstake requests,
                                           the cycle and time each one becomes finalizable
+  stakeclock baker <baker address>       a baker's terms for stakers: limit, room left,
+                                          edge, queued changes and when they apply
   stakeclock history <address> [--limit 20]
                                           staking updates TzKT recorded, with their cause
   stakeclock network [--cycles 90] [--csv] [--svg FILE]
@@ -72,7 +75,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
     const net = network(o.network, o.rpc, o.tzkt);
     const http = { fetch: io.fetch, timeoutMs: positiveInt(o.timeout, '--timeout') };
     const now = io.now?.() ?? new Date();
-    const [cmd, arg] = p[0] === 'history' || p[0] === 'network' || p[0] === 'status' ? [p[0], p[1]] : ['status', p[0]];
+    const [cmd, arg] = ['history', 'network', 'status', 'baker'].includes(p[0]!) ? [p[0], p[1]] : ['status', p[0]];
 
     if (cmd === 'network') {
       const rows = fromFirstStake(await new Tzkt(net.tzkt, http).network(positiveInt(o.cycles, '--cycles')));
@@ -90,6 +93,12 @@ export async function main(argv: string[], io: Io): Promise<number> {
     if (cmd === 'history') {
       const updates = await new Tzkt(net.tzkt, http).history(arg, positiveInt(o.limit, '--limit'));
       io.out(o.json ? json(updates) : renderHistory(arg, updates));
+      return 0;
+    }
+
+    if (cmd === 'baker') {
+      const t = terms(await new Rpc(net.rpc, http).baker(arg), net.name);
+      io.out(o.json ? json(t) : renderTerms(t, now));
       return 0;
     }
 

@@ -1,13 +1,15 @@
 # stakeclock
 
 [![ci](https://github.com/apeirs/stakeclock/actions/workflows/ci.yml/badge.svg)](https://github.com/apeirs/stakeclock/actions/workflows/ci.yml)
-Tezos · read-only · MIT · [Tutorial](TUTORIAL.md)
+Tezos · read-only · MIT · Tutorials: [unstaking](TUTORIAL.md), [a baker's terms](BAKER-TERMS.md)
 
 **When does unstaked tez become spendable?** stakeclock answers that for any Tezos address from the
 node's own view: every pending unstake request, the cycle it becomes finalizable, and the likely
 wall-clock time, plus anything that is already finalizable and only waiting for a `finalize_unstake`.
 It also lists the account's staking history the way TzKT records it (including the unstakes a change
-of delegate triggers), and the network-wide staked and delegated tez per cycle.
+of delegate triggers), and the network-wide staked and delegated tez per cycle. Before you stake,
+`stakeclock baker` shows a baker's terms the same way: how much room it has left, its edge on your
+rewards, and any change it has already queued, with the date it takes effect.
 
 No keys, no wallet, no transactions: it only reads public RPC nodes and the TzKT API.
 
@@ -40,6 +42,13 @@ Three more gaps it closes:
 - **"Is there a historical chart of total staked and delegated?"** ([Stack Exchange
   6437](https://tezos.stackexchange.com/q/6437), unanswered since March 2025). `stakeclock network`
   gives it per cycle as a table, CSV or SVG (the chart above).
+- **A baker's terms can change under you, and the queued change is easy to miss.** A baker sets a
+  limit (how much stakers may add, up to 9× its own stake) and an edge (the share of stakers' rewards
+  it keeps), and can change both at any time; a change applies 5 full cycles after the one it is sent
+  in. TzKT's delegate record shows the active values; the queued ones sit in a separate RPC. On
+  2026-12-03 one baker with 50 stakers and 527,241 staked tez had queued its edge from 0% to 100% for
+  cycle 1437. `stakeclock baker` prints the queue with dates, the room left under the limit, and any
+  stake over it (which counts as delegated for baking power but stays frozen and slashable).
 
 ## Example output
 
@@ -115,11 +124,34 @@ cycle  end (UTC)        staked    delegated  staked %  stakers
  1410  2026-11-11  351,147,643  312,992,227      52.9     3290  #####################...................
 ```
 
+And `stakeclock baker` on mainnet on 2026-12-03, for a baker with 50 stakers and a queued edge change:
+
+```
+$ node bin/stakeclock.ts baker tz1V3yg82mcrPJbegqVCPn6bC8w1CSTRp3f8
+tz1V3yg82mcrPJbegqVCPn6bC8w1CSTRp3f8  mainnet, block 16081317, cycle 1432, 2026-12-03 14:24 UTC
+
+own stake        90,050.572445 tez
+stakers' stake   527,241.137138 tez from 50 stakers
+accepts stakers  yes, up to 9x own stake = 810,455.152005 tez
+room left        283,214.014867 tez
+edge             0% of the stakers' rewards go to the baker
+
+Queued changes (a baker must send them at least 5 full cycles ahead):
+  from cycle 1437 (~2026-12-08 07:45 UTC, in 4d 17h): edge 0% -> 100%
+    with a 100% edge the baker keeps all of its stakers' rewards
+
+Overdelegated: 50,437.841306 tez of delegation (beyond 9x own stake) adds no baking power.
+
+Check: these numbers give the node's own baking power, 887,443.426918 tez (protocol PtUSHuai).
+```
+
 ## Usage
 
 ```
 stakeclock <address>                    staking statement: balances, unstake requests,
                                         the cycle and time each one becomes finalizable
+stakeclock baker <baker address>        a baker's terms for stakers: limit, room left,
+                                        edge, queued changes and when they apply
 stakeclock history <address> [--limit 20]
                                         staking updates TzKT recorded, with their cause
 stakeclock network [--cycles 90] [--csv] [--svg FILE]
@@ -135,6 +167,11 @@ stakeclock network [--cycles 90] [--csv] [--svg FILE]
 `--json` is the interface for scripts and bots, for example a finalization bot that only acts when
 `finalizable` is above zero. Addresses are checked (base58 checksum) before any request, so a typo
 fails at once. Exit codes: 0 done, 1 error (with the reason), 2 usage.
+
+The default mainnet nodes are rpc.tzkt.io, mainnet.smartpy.io and rpc.tzbeta.net, tried in that
+order. A node that doesn't answer, rate-limits or fails moves the read to the next one. So does a
+load-balanced node that hands out a head and then answers 404 for it from a backend that hasn't seen
+that block yet (a 12-03 scan of all 170 bakers hit this 12 times on rpc.tzbeta.net before the fix).
 
 ## How it works
 
@@ -152,24 +189,36 @@ fails at once. Exit codes: 0 done, 1 error (with the reason), 2 usage.
    `minimal_block_delay` (6 s). Blocks at a later round take longer, so cycles run late: over the 30
    cycles 1381 to 1410 they averaged 6.06 s per block (24h 06m to 24h 28m per cycle), about 14 minutes a day. The *likely* time uses the
    current cycle's pace so far, from the timestamp of the cycle's first block.
-5. **History and network totals from TzKT.** `/v1/staking/updates` (every change to staked and
+5. **A baker's terms, checked the same way.** `stakeclock baker` reads `…/context/delegates/<baker>/`
+   `own_staked`, `external_staked`, `active_staking_parameters`, `pending_staking_parameters`,
+   `stakers` and `min_delegated_in_current_cycle`, all at one block. From them it rebuilds the
+   baker's baking power the way the protocol counts it (stakers' stake up to the limit, the rest as
+   delegation; delegation up to `limit_of_delegation_over_baking` × own stake, weighted 1/
+   `edge_of_staking_over_delegation`) and compares it with the node's own `baking_power`. A match means
+   the room, overstake and overdelegation it prints follow the rules the node applies.
+6. **History and network totals from TzKT.** `/v1/staking/updates` (every change to staked and
    unstaked balances, whatever caused it) and `/v1/statistics/cyclic` (totals at the end of each cycle).
 
-[TUTORIAL.md](TUTORIAL.md) walks through each step with `curl`, `jq` and a few lines of JavaScript.
+[TUTORIAL.md](TUTORIAL.md) walks through each step with `curl`, `jq` and a few lines of JavaScript;
+[BAKER-TERMS.md](BAKER-TERMS.md) does the same for a baker's terms.
 
 ## Tests
 
 ```bash
-npm test            # 40 tests offline, on recorded mainnet answers (test/fixtures)
+npm test            # 49 tests offline, on recorded mainnet answers (test/fixtures)
 npm run typecheck
-npm run test:live   # 3 tests against mainnet and Shadownet
+npm run test:live   # 5 tests against mainnet and Shadownet
 npm run fixtures    # re-record the fixtures from mainnet
 ```
 
 The offline tests cover the rule against what mainnet listed at cycle 1411 (1407 finalizable, 1408
 frozen), the earliest-time estimate against TzKT's projected cycle start (equal to the second), the
 pace estimate, block pinning, sequential reads, node fallback on timeouts and 5xx (but not on 404),
-the 429 retry, address checksums, exact mutez formatting past 2^53, and the CLI.
+the 429 retry, address checksums, exact mutez formatting past 2^53, and the CLI. For bakers: the
+baking-power check on three recorded mainnet bakers (one overstaked, one overdelegated with a queued
+edge change, one closed to stakers), the global cap on the limit, dating queued changes, failing over
+from a node that can't serve the block it just named, and a clear answer for an address that isn't a
+baker.
 
 ## What it does not do
 

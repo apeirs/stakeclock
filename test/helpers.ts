@@ -30,7 +30,8 @@ export function replay(...tapes: Tape[]): Replay {
       if (!(url in all)) throw new TypeError(`fetch failed (no fixture for ${url})`);
       const body = all[url];
       if (body && typeof body === 'object' && '$status' in body) {
-        return new Response('', { status: (body as { $status: number }).$status });
+        const { $status, $body } = body as { $status: number; $body?: string };
+        return new Response($body ?? '', { status: $status });
       }
       return new Response(body === null ? '' : JSON.stringify(body), { status: 200 });
     } finally {

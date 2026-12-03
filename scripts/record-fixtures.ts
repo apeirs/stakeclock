@@ -13,7 +13,7 @@ function recorder(): { fetch: Fetch; tape: Record<string, unknown> } {
   const rec: Fetch = async (url, init) => {
     const res = await fetch(url, init);
     const text = await res.text();
-    tape[url] = res.ok ? (text === '' ? null : JSON.parse(text)) : { $status: res.status };
+    tape[url] = res.ok ? (text === '' ? null : JSON.parse(text)) : { $status: res.status, $body: text.slice(0, 500) };
     return new Response(text, { status: res.status, headers: res.headers });
   };
   return { fetch: rec, tape };
@@ -36,6 +36,24 @@ for (const [name, address] of Object.entries(accounts)) {
   await new Rpc([node], { fetch: r.fetch }).snapshot(address);
   writeFileSync(new URL(`rpc-${name}.json`, dir), JSON.stringify(r.tape, null, 1) + '\n');
   console.log(`rpc-${name}.json  ${address}`);
+}
+
+const bakers: Record<string, string> = {
+  // queued edge change 0% -> 100% from cycle 1437, and overdelegated (12-03)
+  queued: 'tz1V3yg82mcrPJbegqVCPn6bC8w1CSTRp3f8',
+  // stakers' stake over its 9x limit by 9.4k tez (12-03)
+  overstaked: 'tz1ffYUjwjduZkoquw8ryKRQaUjoWJviFVK6',
+  // limit 0: takes no stakers
+  closed: 'tz1Zhv3RkfU2pHrmaiDyxp7kFZpZrUCu1CiF',
+  // not a baker: the node answers 500 delegate.not_registered
+  none: 'tz1burnburnburnburnburnburnburjAYjjX',
+};
+
+for (const [name, address] of Object.entries(bakers)) {
+  const r = recorder();
+  await new Rpc([node], { fetch: r.fetch }).baker(address).catch((e: Error) => console.log(`  (${e.message})`));
+  writeFileSync(new URL(`baker-${name}.json`, dir), JSON.stringify(r.tape, null, 1) + '\n');
+  console.log(`baker-${name}.json  ${address}`);
 }
 
 {
